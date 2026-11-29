@@ -8,6 +8,9 @@
   --burgundy: #6b0f1a;
   --wine: #4a0b13;
   --gold: #b8924a;
+  /* Motion: slow, soft easing, like a jewellery house rather than an app. */
+  --ease-lux: cubic-bezier(.22,.61,.36,1);
+  --ease-soft: cubic-bezier(.16,1,.3,1);
 }
 @theme inline {
   --color-ivory: var(--ivory);
@@ -24,13 +27,16 @@ html { scroll-behavior: smooth; }
 body { background: var(--ivory); color: var(--ink); font-family: "Inter Variable", system-ui, sans-serif; }
 .serif { font-family: "Playfair Display Variable", Georgia, serif; }
 .eyebrow { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
-.btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:999px; padding:.85rem 1.6rem; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; transition: all .25s; cursor:pointer; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:999px; padding:.85rem 1.6rem; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
+  transition: background-color .5s var(--ease-lux), background-size .6s var(--ease-lux), color .5s var(--ease-lux), border-color .5s var(--ease-lux), filter .5s var(--ease-lux), transform .25s var(--ease-lux); }
+.btn:active { transform: scale(.98); }
 .btn-dark { background: var(--ink); color: var(--ivory); }
 .btn-dark:hover { background: var(--burgundy); }
 .btn-light { background: var(--ivory); color: var(--ink); }
 .btn-light:hover { background: #fff; }
-.btn-line { border:1px solid currentColor; }
-.btn-line:hover { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+/* Outline buttons fill from the bottom, like ink rising. */
+.btn-line { border:1px solid currentColor; background-image: linear-gradient(var(--ink), var(--ink)); background-repeat:no-repeat; background-position: 0 100%; background-size: 100% 0; }
+.btn-line:hover { background-size: 100% 100%; color: var(--ivory); border-color: var(--ink); }
 .field { width:100%; border:1px solid #d9cdc2; background:#fff; border-radius:12px; padding:.75rem 1rem; font-size:.9rem; outline:none; }
 .field:focus { border-color: var(--burgundy); }
 .card-hover { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
@@ -56,7 +62,68 @@ body { background: var(--ivory); color: var(--ink); font-family: "Inter Variable
 /* Keyboard users always see where they are. */
 :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--ink, #24140b); outline-offset: 2px; }
 .field:focus-visible { outline: 2px solid var(--ink, #24140b); outline-offset: 0; }
+/* ---------- Motion ---------- */
+/* Sections and product tiles rise in gently as they scroll into view (added by components/Motion.tsx, only below the fold). */
+.rv { opacity:0; transform: translate3d(0, 32px, 0); transition: opacity 1.2s var(--ease-soft), transform 1.4s var(--ease-soft); transition-delay: calc(var(--i, 0) * 110ms); will-change: opacity, transform; }
+.rv.in { opacity:1; transform:none; will-change:auto; }
+/* Each new page fades in softly. */
+@keyframes pageIn { from { opacity:0 } to { opacity:1 } }
+.page-in { animation: pageIn .7s var(--ease-lux) both; }
+/* Hairline underline that draws in from the left on hover. */
+.u-line, .site-theme header nav a, .site-theme footer nav a, .site-theme footer .links a {
+  background-image: linear-gradient(currentColor, currentColor); background-repeat:no-repeat; background-position: 0 100%; background-size: 0 1px;
+  padding-bottom: 2px; transition: background-size .55s var(--ease-lux), opacity .4s var(--ease-lux); }
+.u-line:hover, .u-line:focus-visible, .site-theme header nav a:hover, .site-theme footer nav a:hover, .site-theme footer .links a:hover { background-size: 100% 1px; }
+.u-line-on { background-size: 100% 1px; }
+.u-line-on:hover { background-size: 0 1px; background-position: 100% 100%; }
+/* Header settles into a slimmer bar once the page scrolls. */
+.hdr { transition: box-shadow .6s var(--ease-lux), background-color .6s var(--ease-lux); }
+.hdr-in { transition: padding .6s var(--ease-lux); }
+.hdr[data-scrolled="true"] { box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 10px 30px -18px rgba(0,0,0,.25); }
+.hdr[data-scrolled="true"] .hdr-in { padding-top: .6rem; padding-bottom: .6rem; }
+.hdr .logo { transition: transform .6s var(--ease-lux); transform-origin: center; }
+.hdr[data-scrolled="true"] .logo { transform: scale(.9); }
+/* Menus: the submenu drifts down into place; the mobile menu and search panel unfold. */
+.menu-pop { transform: translate3d(0, 8px, 0); transition: opacity .4s var(--ease-lux), transform .5s var(--ease-soft), visibility .4s; }
+.group:hover > .menu-pop, .group:focus-within > .menu-pop { visibility:visible; opacity:1; transform:none; }
+@keyframes unfold { from { opacity:0; transform: translate3d(0, -6px, 0) } to { opacity:1; transform:none } }
+.hdr details[open] > :not(summary) { animation: unfold .5s var(--ease-soft) both; }
+.hdr details[open] > nav > :not(hr) { animation: fadeUp .6s var(--ease-soft) both; }
+.hdr details[open] > nav > :nth-child(2) { animation-delay: 40ms } .hdr details[open] > nav > :nth-child(3) { animation-delay: 80ms }
+.hdr details[open] > nav > :nth-child(4) { animation-delay: 120ms } .hdr details[open] > nav > :nth-child(5) { animation-delay: 160ms }
+.hdr details[open] > nav > :nth-child(n+6) { animation-delay: 200ms }
+/* Icons and counters. */
+.icon-hover { transition: opacity .4s var(--ease-lux), transform .4s var(--ease-lux); }
+.icon-hover:hover { opacity:.6; transform: translateY(-1px); }
+@keyframes bump { 0% { transform: scale(1) } 35% { transform: scale(1.35) } 100% { transform: scale(1) } }
+.bump { animation: bump .5s var(--ease-soft); }
+@keyframes heartPop { 0% { transform: scale(1) } 30% { transform: scale(1.3) } 60% { transform: scale(.92) } 100% { transform: scale(1) } }
+[aria-pressed="true"] > svg { animation: heartPop .55s var(--ease-soft); }
+/* Hero slides: a slow push-in on the photo, and the words rise one after another. */
+@keyframes kenburns { from { transform: scale(1.08) } to { transform: scale(1) } }
+.slide-on .kb { animation: kenburns 7s var(--ease-lux) both; }
+.slide-on .slide-txt > * { animation: fadeUp 1.1s var(--ease-soft) both; }
+.slide-on .slide-txt > :nth-child(1) { animation-delay: .25s } .slide-on .slide-txt > :nth-child(2) { animation-delay: .4s } .slide-on .slide-txt > :nth-child(3) { animation-delay: .55s }
+/* Photos in sections: a very slow zoom on hover. */
+.zoom-slow img, img.zoom-slow { transition: transform 1.8s var(--ease-soft); }
+.zoom-slow:hover img, .group:hover img.zoom-slow { transform: scale(1.05); }
+/* Arrow links nudge forward. */
+.arrow { display:inline-block; transition: transform .5s var(--ease-soft); }
+a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
+/* Form fields: a soft ring settles in on focus. */
+.field { transition: border-color .4s var(--ease-lux), box-shadow .4s var(--ease-lux); }
+.field:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 8%, transparent); }
+
+/* Account pages: the photo drifts in slowly; order progress lines draw across. */
+.auth-photo { animation: kenburns 9s var(--ease-lux) both; }
+@keyframes track { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+.track { transform-origin: left; animation: track 1.2s var(--ease-soft) both; }
+details[open] .track { animation-name: track; }
+/* Gallery photo changes cross-fade. */
+.photo-in { animation: pageIn .6s var(--ease-lux) both; }
+
 /* Respect "reduce motion" in the phone or computer settings. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .rv { opacity:1 !important; transform:none !important; }
 }

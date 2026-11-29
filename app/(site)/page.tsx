@@ -48,7 +48,7 @@ export default async function Home() {
   const quotes = c.reviews.length ? c.reviews : approved.filter((r) => r.text).slice(0, 9).map((r) => ({ id: r.id, name: r.name, place: r.place, rating: r.rating, text: r.text, product: r.product, source: "" as const }));
   // While previewing, empty sections show where to add their content instead of vanishing.
   const hint = (title: string, where: string, href: string) => c.preview ? (
-    <section className="mx-auto max-w-[1280px] px-6 py-10"><Link href={href} className="block rounded-box border-2 border-dashed border-ink/20 p-8 text-center text-sm opacity-70"><b>{title}</b> is switched on but empty. Add some in Admin › {where} →</Link></section>
+    <section className="mx-auto max-w-[1280px] px-6 py-10"><Link href={href} className="block rounded-box border-2 border-dashed border-ink/20 p-8 text-center text-sm opacity-70"><b>{title}</b> is switched on but empty. Add some in Admin › {where} <span aria-hidden className="arrow">→</span></Link></section>
   ) : null;
   const coll = c.categories.find((x) => x.slug === h.collection.category);
   const collItems = coll ? all.filter((p) => p.category === coll.slug || c.categories.some((x) => x.slug === p.category && x.parent === coll.slug)).slice(0, 8) : [];
@@ -91,7 +91,7 @@ export default async function Home() {
         <p className="mb-2 text-[10px]">{w.bestsellersEyebrow}</p>
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <h1 className="max-w-3xl text-5xl leading-[0.98] font-bold tracking-[-0.045em] md:text-7xl">{s.heroTitle}</h1>
-          <div className="max-w-[220px] text-[10px] leading-snug"><p className="opacity-70">{s.tagline}</p><Link href="/shop" className="mt-3 inline-block underline">{w.shopNow} →</Link></div>
+          <div className="max-w-[220px] text-[10px] leading-snug"><p className="opacity-70">{s.tagline}</p><Link href="/shop" className="mt-3 inline-block underline">{w.shopNow} <span aria-hidden className="arrow">→</span></Link></div>
         </div>
         <Scroller>{first.map((p) => <div key={p.id} className="w-[210px] shrink-0 md:w-[260px]"><ProductCard p={p} cur={s.currency} placeholder={ph} soldOut={w.soldOut} /></div>)}</Scroller>
       </section>
@@ -104,8 +104,8 @@ export default async function Home() {
           {c.categories.filter((x) => !x.parent).map((x) => (
             <Link key={x.slug} href={`/shop/${x.slug}`} className="group block">
               <div className="aspect-[3/4] overflow-hidden bg-cream">
-                {x.image ? <Photo src={x.image} alt={x.name} sizes="(min-width:768px) 25vw, 50vw" className="h-full w-full transition duration-700 group-hover:scale-[1.04]" />
-                  : <div className="h-full w-full p-[20%] transition duration-700 group-hover:scale-[1.04]"><ProductArt category={x.slug} metal="silver" id={`cat-${x.slug}`} /></div>}
+                {x.image ? <Photo src={x.image} alt={x.name} sizes="(min-width:768px) 25vw, 50vw" className="h-full w-full transition duration-[1600ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]" />
+                  : <div className="h-full w-full p-[20%] transition duration-[1600ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]"><ProductArt category={x.slug} metal="silver" id={`cat-${x.slug}`} /></div>}
               </div>
               <div className="mt-3 flex items-baseline justify-between gap-2">
                 <h3 className="text-[15px] font-medium tracking-[-0.01em]">{x.name}</h3>
@@ -132,14 +132,14 @@ export default async function Home() {
 
     more: (
       <section className="mx-auto max-w-[1280px] px-6 py-20">
-        <div className="mb-10 flex items-end justify-between"><h2 className="text-5xl font-bold tracking-[-0.045em] md:text-6xl">{w.featuredTitle}</h2><div className="max-w-[200px] text-[10px] leading-snug opacity-70">{s.tagline}<br /><Link href="/shop" className="underline">{w.shopNow} →</Link></div></div>
+        <div className="mb-10 flex items-end justify-between"><h2 className="text-5xl font-bold tracking-[-0.045em] md:text-6xl">{w.featuredTitle}</h2><div className="max-w-[200px] text-[10px] leading-snug opacity-70">{s.tagline}<br /><Link href="/shop" className="underline">{w.shopNow} <span aria-hidden className="arrow">→</span></Link></div></div>
         <Scroller>
           {second.map((p, i) => (
             <Link key={p.id} href={`/product/${p.slug}`} className="group w-[180px] shrink-0 self-end md:w-[230px]">
               <div className="overflow-hidden bg-cream" style={{ aspectRatio: i === 2 ? "3/4" : "1/1" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                {p.image_url || ph ? <img src={p.image_url || ph} alt={p.seo.alt || p.name} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                  : <div className="h-full w-full p-[12%] transition duration-500 group-hover:scale-105"><ProductArt category={p.category} metal={p.metal} id={`b2-${p.id}`} /></div>}
+                {p.image_url || ph ? <img src={p.image_url || ph} alt={p.seo.alt || p.name} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-[1600ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" />
+                  : <div className="h-full w-full p-[12%] transition duration-[1600ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105"><ProductArt category={p.category} metal={p.metal} id={`b2-${p.id}`} /></div>}
               </div>
               <p className="mt-2 flex justify-between text-[10px] opacity-70"><span>{p.name}</span><span>{money(s.currency, p.price)}</span></p>
             </Link>
@@ -189,9 +189,9 @@ export default async function Home() {
             <p className="mt-3 max-w-md text-[13px] leading-relaxed opacity-60">New pieces, styling and the studio, as we share them.</p>
           </div>
           {c.preview ? (
-            <Link href="/admin/reels" className="self-start border border-dashed border-ink/30 px-5 py-3 text-[12px] opacity-70 md:self-auto">Add your reels in Admin › Reels →</Link>
+            <Link href="/admin/reels" className="self-start border border-dashed border-ink/30 px-5 py-3 text-[12px] opacity-70 md:self-auto">Add your reels in Admin › Reels <span aria-hidden className="arrow">→</span></Link>
           ) : ig && (
-            <a href={ig} target="_blank" rel="noopener" className="self-start border-b border-ink pb-1 text-[12px] tracking-[0.12em] uppercase md:self-auto">Follow {igName} →</a>
+            <a href={ig} target="_blank" rel="noopener" className="self-start border-b border-ink pb-1 text-[12px] tracking-[0.12em] uppercase md:self-auto">Follow {igName} <span aria-hidden className="arrow">→</span></a>
           )}
         </div>
       </section>
@@ -205,14 +205,14 @@ export default async function Home() {
         <p className="mx-auto mt-4 max-w-md text-[13px] leading-relaxed opacity-60">Bought from us? We would love to hear how you wear it. Your words appear here once we have read them.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-x-10 gap-y-4">
           <Link href={c.preview ? "/admin/reviews" : "/shop"} className="border-b border-ink pb-1 text-[12px] tracking-[0.12em] uppercase">{c.preview ? "Add testimonials in Admin › Reviews →" : "Write a review →"}</Link>
-          {s.mapsLink && <a href={s.mapsLink} target="_blank" rel="noopener" className="border-b border-ink/40 pb-1 text-[12px] tracking-[0.12em] uppercase opacity-70">Our reviews on Google →</a>}
+          {s.mapsLink && <a href={s.mapsLink} target="_blank" rel="noopener" className="border-b border-ink/40 pb-1 text-[12px] tracking-[0.12em] uppercase opacity-70">Our reviews on Google <span aria-hidden className="arrow">→</span></a>}
         </div>
       </section>
     ) : (
       <section className="mx-auto max-w-[1280px] px-6 py-20 md:py-28">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div><p className="mb-3 text-[10px] tracking-[0.22em] uppercase opacity-50">{w.reviewsEyebrow}</p><h2 className="text-4xl tracking-[-0.045em] md:text-5xl">{w.reviewsTitle}</h2></div>
-          <p className="text-sm md:text-right">{s.mapsLink && <a href={s.mapsLink} target="_blank" rel="noopener" className="mb-2 block text-[11px] tracking-[0.12em] uppercase underline underline-offset-4 opacity-70">Read all reviews on Google →</a>}<span className="text-gold">{"★".repeat(Math.round(quotes.reduce((a, r) => a + r.rating, 0) / quotes.length))}</span> <span className="opacity-60">{(quotes.reduce((a, r) => a + r.rating, 0) / quotes.length).toFixed(1)} from {quotes.length} customer{quotes.length === 1 ? "" : "s"}</span></p>
+          <p className="text-sm md:text-right">{s.mapsLink && <a href={s.mapsLink} target="_blank" rel="noopener" className="mb-2 block text-[11px] tracking-[0.12em] uppercase underline underline-offset-4 opacity-70">Read all reviews on Google <span aria-hidden className="arrow">→</span></a>}<span className="text-gold">{"★".repeat(Math.round(quotes.reduce((a, r) => a + r.rating, 0) / quotes.length))}</span> <span className="opacity-60">{(quotes.reduce((a, r) => a + r.rating, 0) / quotes.length).toFixed(1)} from {quotes.length} customer{quotes.length === 1 ? "" : "s"}</span></p>
         </div>
         <div className="no-scrollbar -mx-6 flex snap-x snap-mandatory gap-8 overflow-x-auto px-6 pb-2 md:gap-10">
           {quotes.slice(0, 12).map((r) => {
@@ -236,7 +236,7 @@ export default async function Home() {
 
     newArrivals: (
       <section className="mx-auto max-w-[1280px] px-6 py-16">
-        <div className="mb-8 flex items-end justify-between"><h2 className="text-4xl tracking-[-0.045em] md:text-5xl">{w.newArrivalsTitle}</h2><Link href="/shop?sort=new" className="text-[11px] underline">{w.shopNow} →</Link></div>
+        <div className="mb-8 flex items-end justify-between"><h2 className="text-4xl tracking-[-0.045em] md:text-5xl">{w.newArrivalsTitle}</h2><Link href="/shop?sort=new" className="text-[11px] underline">{w.shopNow} <span aria-hidden className="arrow">→</span></Link></div>
         <Scroller>{fresh.map((p) => <div key={p.id} className="w-[210px] shrink-0 md:w-[260px]"><ProductCard p={p} cur={s.currency} placeholder={ph} soldOut={w.soldOut} /></div>)}</Scroller>
       </section>
     ),
@@ -252,7 +252,7 @@ export default async function Home() {
                   const piece = t.image ? undefined : giftPiece(t.href);
                   const src = t.image || piece?.image_url;
                   return src ? <Photo src={src} alt={t.title} sizes="(min-width:768px) 18vw, 45vw" className="mb-5 aspect-[4/5] w-full bg-ivory" />
-                    : piece ? <span className="mb-5 block aspect-[4/5] w-full overflow-hidden bg-ivory p-[14%]"><span className="block h-full w-full transition duration-700 group-hover:scale-[1.04]"><ProductArt category={piece.category} metal={piece.metal} id={`g-${t.id}`} /></span></span> : null;
+                    : piece ? <span className="mb-5 block aspect-[4/5] w-full overflow-hidden bg-ivory p-[14%]"><span className="block h-full w-full transition duration-[1600ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]"><ProductArt category={piece.category} metal={piece.metal} id={`g-${t.id}`} /></span></span> : null;
                 })()}
                 <span className="text-2xl leading-tight font-light tracking-[-0.03em] md:text-[28px]">{t.title}</span>
                 {t.text && <span className="mt-1 text-[12px] opacity-55">{t.text}</span>}
@@ -292,7 +292,7 @@ export default async function Home() {
 
     collection: coll && collItems.length > 0 && (
       <section className="mx-auto max-w-[1280px] px-6 py-16">
-        <div className="mb-8 flex items-end justify-between"><h2 className="text-4xl tracking-[-0.045em] md:text-5xl">{h.collection.title || coll.name}</h2><Link href={`/shop/${coll.slug}`} className="text-[11px] underline">{w.shopNow} →</Link></div>
+        <div className="mb-8 flex items-end justify-between"><h2 className="text-4xl tracking-[-0.045em] md:text-5xl">{h.collection.title || coll.name}</h2><Link href={`/shop/${coll.slug}`} className="text-[11px] underline">{w.shopNow} <span aria-hidden className="arrow">→</span></Link></div>
         <Scroller>{collItems.map((p) => <div key={p.id} className="w-[210px] shrink-0 md:w-[260px]"><ProductCard p={p} cur={s.currency} placeholder={ph} soldOut={w.soldOut} /></div>)}</Scroller>
       </section>
     ),
@@ -302,7 +302,7 @@ export default async function Home() {
         <div>
           <h2 className="text-4xl tracking-[-0.045em] md:text-5xl">{h.faqTitle}</h2>
           <p className="mt-4 max-w-xs text-sm leading-relaxed opacity-60">Orders, delivery, returns and caring for your silver.</p>
-          <Link href="/faq" className="mt-6 inline-block border-b border-ink pb-1 text-[11px] tracking-[0.12em] uppercase">All questions →</Link>
+          <Link href="/faq" className="mt-6 inline-block border-b border-ink pb-1 text-[11px] tracking-[0.12em] uppercase">All questions <span aria-hidden className="arrow">→</span></Link>
         </div>
         <div className="divide-y divide-ink/10 border-y border-ink/10">
           {faqs.map((f) => (
@@ -334,7 +334,7 @@ export default async function Home() {
           {h.visitText && <p className="mt-4 max-w-sm text-sm opacity-75">{h.visitText}</p>}
           <address className="mt-6 space-y-1 text-sm not-italic">{place && <p>{place}</p>}{s.openingHours && <p className="opacity-70">{s.openingHours}</p>}{s.phone && !/0000/.test(s.phone) && <p><a href={`tel:${s.phone.replace(/\s/g, "")}`}>{s.phone}</a></p>}</address>
           {directions && <a href={directions} target="_blank" rel="noopener" className="btn btn-dark mt-6 self-start">Get directions</a>}
-          {c.preview && !mapSrc && <Link href="/admin/seo" className="mt-4 text-[12px] underline opacity-60">Add your address or Google map code in Admin › Google and SEO to show the map →</Link>}
+          {c.preview && !mapSrc && <Link href="/admin/seo" className="mt-4 text-[12px] underline opacity-60">Add your address or Google map code in Admin › Google and SEO to show the map <span aria-hidden className="arrow">→</span></Link>}
         </div>
         {h.showMap && mapSrc && <iframe title={`Map: ${s.brand}`} src={mapSrc} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[360px] w-full border-0 md:h-full md:min-h-[420px]" />}
       </section>

@@ -24,9 +24,9 @@ export default function CartDrawer({ cur, freeOver, shipBar, labels }: {
   const pct = freeOver ? Math.min(100, (total / freeOver) * 100) : 0;
   return (
     <div className={`fixed inset-0 z-[70] ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
-      <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-black/35 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`} />
+      <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-black/35 transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`} />
       <aside role="dialog" aria-modal="true" aria-label={labels.title} inert={!open}
-        className={`absolute inset-y-0 right-0 flex w-full max-w-[420px] flex-col bg-ivory shadow-2xl transition-transform duration-300 ease-out ${open ? "translate-x-0" : "translate-x-full"}`}>
+        className={`absolute inset-y-0 right-0 flex w-full max-w-[420px] flex-col bg-ivory transition-[translate,box-shadow] duration-[650ms] ease-[cubic-bezier(.16,1,.3,1)] ${open ? "translate-x-0 shadow-2xl" : "translate-x-full"}`}>
         <div className="flex items-center justify-between border-b border-ink/10 px-6 py-5">
           <p className="text-[11px] tracking-[0.18em] uppercase">{labels.title} <span className="opacity-50">({lines.reduce((a, b) => a + b.qty, 0)})</span></p>
           <button type="button" onClick={() => setOpen(false)} aria-label="Close bag" className="-mr-2 grid h-10 w-10 place-items-center hover:opacity-60">

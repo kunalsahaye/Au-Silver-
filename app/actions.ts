@@ -1,9 +1,10 @@
 "use server";
 import { redirect } from "next/navigation";
-import { addReview, addSubscriber, createEnquiry, createOrder, getContent, getOrders, getProducts } from "@/lib/store";
+import { addReview, addSubscriber, createEnquiry, createOrder, getContent, getOrders, getProducts, updateCustomer } from "@/lib/store";
 import { applyCoupon, type CouponResult } from "@/lib/coupons";
 import { indianMobile, money, orderRef, shippingFor, validEmail, validPincode } from "@/lib/format";
 import { notify } from "@/lib/mail";
+import { getCustomer } from "@/lib/customers";
 import type { OrderItem } from "@/lib/types";
 
 const clean = (v: FormDataEntryValue | null, max = 500) => String(v ?? "").trim().slice(0, max);
@@ -53,7 +54,11 @@ export async function placeOrder(fd: FormData) {
     name: clean(fd.get("name"), 100), email: clean(fd.get("email"), 150).toLowerCase(),
     phone: phone ? `+91 ${phone}` : "", address: [line, [city, state].filter(Boolean).join(", "), pin].filter(Boolean).join("\n"), items,
     total: subtotal - discount + shipping, coupon: cp?.ok ? cp.code : null, discount,
+    customer_id: null as string | null,
   };
+  // Signed-in shoppers get the order on their account; guest checkout works as before.
+  const me = await getCustomer().catch(() => null);
+  if (me) o.customer_id = me.id;
   if (!items.length) redirect("/cart");
   const bad = !o.name ? "name" : !validEmail(o.email) ? "email" : !phone ? "phone" : !line || !city || !state ? "address" : !validPincode(pin) ? "pincode" : "";
   if (bad) redirect(`/cart?error=${bad}`);
@@ -64,6 +69,8 @@ export async function placeOrder(fd: FormData) {
   const res = await createOrder(o);
   if (!res.ok) redirect(`/cart?soldout=${encodeURIComponent(res.soldOut)}`);
   const ref = orderRef(res.id);
+  // First order on an account: keep the delivery details for next time.
+  if (me && !me.address.line) await updateCustomer(me.id, { phone: me.phone || o.phone, address: { line, city, state, pincode: pin } }).catch(() => {});
   const cur = site.currency;
   await notify(`New order ${ref} from ${o.name}`,
     `<p><b>${esc(o.name)}</b> (${esc(o.email)}, ${esc(o.phone)})</p><p>${esc(o.address)}</p><ul>${items.map((i) => `<li>${esc(i.name)} × ${i.qty} at ${esc(money(cur, i.price))}</li>`).join("")}</ul>${o.coupon ? `<p>Code ${esc(o.coupon)}: −${esc(money(cur, discount))}</p>` : ""}<p>Shipping: ${shipping ? esc(money(cur, shipping)) : "Free"}</p><p>Total: ${esc(money(cur, o.total))}</p>`);

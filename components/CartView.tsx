@@ -12,13 +12,15 @@ import type { Words } from "@/lib/words";
 import type { Metal } from "@/lib/types";
 import ProductArt from "@/components/ProductArt";
 import { useState } from "react";
+import { STATES } from "@/lib/states";
 
 export interface Live { name: string; price: number; stock: number }
 
 type Ship = { shippingFee: string; freeShippingOver: string };
 export interface Extras { coupons: boolean; shipBar: boolean; upsellTitle: string; upsell: { slug: string; name: string; price: number; image: string; category: string; metal: Metal }[] }
-type Props = { currency: string; live: Record<string, Live>; shipping: Ship; w: Words; extras: Extras };
-function Inner({ currency, live, shipping, w, extras }: Props) {
+export type Prefill = { name: string; email: string; phone: string; address: string; city: string; state: string; pincode: string };
+type Props = { me: Prefill | null; currency: string; live: Record<string, Live>; shipping: Ship; w: Words; extras: Extras };
+function Inner({ me, currency, live, shipping, w, extras }: Props) {
   const { lines: saved, setQty, clear, add } = useCart();
   const [code, setCode] = useState("");
   const [cp, setCp] = useState<CouponResult | null>(null);
@@ -105,17 +107,22 @@ function Inner({ currency, live, shipping, w, extras }: Props) {
           {soldOut && <p className="text-sm text-burgundy">Sorry, {soldOut} just sold out or has too little stock. Please adjust your bag.</p>}
           <input type="hidden" name="items" value={JSON.stringify(lines.map(({ slug, qty }) => ({ slug, qty })))} />
           <input type="hidden" name="coupon" value={applied?.code ?? ""} />
-          <p className="text-[11px] tracking-[0.16em] uppercase opacity-60">Contact</p>
-          <F label="Full name"><input name="name" autoComplete="name" className="field" required maxLength={100} /></F>
-          <F label="Email"><input name="email" type="email" autoComplete="email" className="field" required maxLength={150} /></F>
-          <F label="Mobile number" hint="10 digits, for delivery updates"><input name="phone" type="tel" inputMode="tel" autoComplete="tel-national" className="field" required pattern="^(\+?91\s?|0)?[6-9][0-9]{4}\s?[0-9]{5}$" title="A 10-digit Indian mobile number" /></F>
-          <p className="pt-3 text-[11px] tracking-[0.16em] uppercase opacity-60">Delivery address</p>
-          <F label="House, street and area"><textarea name="address" rows={2} autoComplete="street-address" className="field" required maxLength={300} /></F>
-          <div className="grid grid-cols-2 gap-3">
-            <F label="City"><input name="city" autoComplete="address-level2" className="field" required maxLength={80} /></F>
-            <F label="Pincode"><input name="pincode" inputMode="numeric" autoComplete="postal-code" className="field" required pattern="^[1-9][0-9]{5}$" maxLength={6} title="A 6-digit pincode" /></F>
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="text-[11px] tracking-[0.16em] uppercase opacity-60">Contact</p>
+            {me
+              ? <p className="text-[11px] opacity-60">Signed in as {me.email}</p>
+              : <Link href="/account/login?next=/cart" className="u-line u-line-on text-[11px] opacity-70">Have an account? Sign in</Link>}
           </div>
-          <F label="State"><select name="state" autoComplete="address-level1" className="field" required defaultValue=""><option value="" disabled>Choose your state</option>{STATES.map((x) => <option key={x}>{x}</option>)}</select></F>
+          <F label="Full name"><input name="name" defaultValue={me?.name} autoComplete="name" className="field" required maxLength={100} /></F>
+          <F label="Email"><input name="email" type="email" defaultValue={me?.email} autoComplete="email" className="field" required maxLength={150} /></F>
+          <F label="Mobile number" hint="10 digits, for delivery updates"><input name="phone" defaultValue={me?.phone} type="tel" inputMode="tel" autoComplete="tel-national" className="field" required pattern="^(\+?91\s?|0)?[6-9][0-9]{4}\s?[0-9]{5}$" title="A 10-digit Indian mobile number" /></F>
+          <p className="pt-3 text-[11px] tracking-[0.16em] uppercase opacity-60">Delivery address</p>
+          <F label="House, street and area"><textarea name="address" defaultValue={me?.address} rows={2} autoComplete="street-address" className="field" required maxLength={300} /></F>
+          <div className="grid grid-cols-2 gap-3">
+            <F label="City"><input name="city" defaultValue={me?.city} autoComplete="address-level2" className="field" required maxLength={80} /></F>
+            <F label="Pincode"><input name="pincode" defaultValue={me?.pincode} inputMode="numeric" autoComplete="postal-code" className="field" required pattern="^[1-9][0-9]{5}$" maxLength={6} title="A 6-digit pincode" /></F>
+          </div>
+          <F label="State"><select name="state" autoComplete="address-level1" className="field" required defaultValue={me?.state && STATES.includes(me.state) ? me.state : ""}><option value="" disabled>Choose your state</option>{STATES.map((x) => <option key={x}>{x}</option>)}</select></F>
           <div className="space-y-1 border-t border-ink/10 pt-4 text-sm">
             <div className="flex justify-between"><span>Subtotal</span><span>{fmt(subtotal)}</span></div>
             {extras.coupons && (
@@ -145,7 +152,6 @@ const ERRORS: Record<string, string> = {
   name: "Please add your full name.", email: "Please check your email address.", phone: "Please add a 10-digit Indian mobile number.",
   address: "Please add your full delivery address, city and state.", pincode: "Please add a 6-digit pincode.",
 };
-const STATES = ["Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh", "Chhattisgarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jammu and Kashmir", "Jharkhand", "Karnataka", "Kerala", "Ladakh", "Lakshadweep", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Puducherry", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal"];
 function F({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return <label className="block text-xs"><span className="mb-1 block opacity-70">{label}{hint && <span className="opacity-60"> · {hint}</span>}</span>{children}</label>;
 }

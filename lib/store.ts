@@ -6,7 +6,7 @@ import { createClient } from "@supabase/supabase-js";
 import { helpPages, defaultContent, defaultHome, defaultPlugins, defaultSections, defaultSettings, defaultTheme, seedProducts } from "./seed";
 import { ensureSchema } from "./migrate";
 import { defaultFaq, oldDefaultFaq } from "./faq";
-import type { CategoryItem, Content, Enquiry, PageItem, Order, PageView, Product, ProductReview, SiteSettings, Subscriber } from "./types";
+import type { CategoryItem, Content, AccountRow, Enquiry, PageItem, Order, PageView, Product, ProductReview, SiteSettings, Subscriber } from "./types";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -22,6 +22,7 @@ interface Demo {
   kv?: Record<string, unknown>;
   subscribers?: Subscriber[];
   reviews?: ProductReview[];
+  customers?: AccountRow[];
 }
 const FILE = path.join(os.tmpdir(), `demo-${path.basename(process.cwd())}.json`);
 function load(): Demo {
@@ -295,6 +296,55 @@ export async function setEnquiryStatus(id: string, status: Enquiry["status"]) {
   await ready();
   if (sb) { await sb.from("enquiries").update({ status }).eq("id", id); return; }
   const d = load(); d.enquiries = d.enquiries.map((x) => (x.id === id ? { ...x, status } : x)); save(d);
+}
+
+/* ---------- customer accounts ---------- */
+const emptyAddress = { line: "", city: "", state: "", pincode: "" };
+const asCustomer = (r: AccountRow): AccountRow => ({ ...r, address: { ...emptyAddress, ...(r.address ?? {}) } });
+export async function findCustomer(by: { id?: string; email?: string }): Promise<AccountRow | null> {
+  await ready();
+  const email = by.email?.trim().toLowerCase();
+  if (!by.id && !email) return null;
+  if (sb) {
+    let q = sb.from("customers").select("*");
+    q = by.id ? q.eq("id", by.id) : q.eq("email", email!);
+    const { data, error } = await q.maybeSingle();
+    if (error) { if (/invalid input syntax for type uuid/i.test(error.message)) return null; throw new Error(error.message); }
+    return data ? asCustomer(data as AccountRow) : null;
+  }
+  const r = (load().customers ?? []).find((c) => (by.id ? c.id === by.id : c.email === email));
+  return r ? asCustomer(r) : null;
+}
+/** Creates an account. Returns null if that email already has one. */
+export async function createCustomer(c: Pick<AccountRow, "email" | "name" | "phone" | "password_hash">): Promise<AccountRow | null> {
+  await ready();
+  const row = { ...c, email: c.email.trim().toLowerCase(), address: emptyAddress };
+  if (sb) {
+    const { data, error } = await sb.from("customers").insert(row).select("*").single();
+    if (error) { if (error.code === "23505") return null; throw new Error(error.message); }
+    return asCustomer(data as AccountRow);
+  }
+  const d = load();
+  d.customers ??= [];
+  if (d.customers.some((x) => x.email === row.email)) return null;
+  const made: AccountRow = { ...row, id: uid(), created_at: new Date().toISOString() };
+  d.customers.push(made); save(d);
+  return made;
+}
+export async function updateCustomer(id: string, patch: Partial<Pick<AccountRow, "name" | "phone" | "address" | "password_hash">>) {
+  await ready();
+  if (sb) { const { error } = await sb.from("customers").update(patch).eq("id", id); if (error) throw new Error(error.message); return; }
+  const d = load();
+  d.customers = (d.customers ?? []).map((x) => (x.id === id ? { ...x, ...patch } : x)); save(d);
+}
+/** Orders placed while signed in to this account, newest first. */
+export async function getCustomerOrders(customerId: string): Promise<Order[]> {
+  await ready();
+  if (sb) {
+    const { data } = await sb.from("orders").select("*").eq("customer_id", customerId).order("created_at", { ascending: false }).limit(100);
+    return (data as Order[]) ?? [];
+  }
+  return load().orders.filter((o) => o.customer_id === customerId);
 }
 
 /* ---------- orders ---------- */

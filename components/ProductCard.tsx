@@ -34,9 +34,9 @@ export default function ProductCard({ p, cur, placeholder = "", soldOut = "Sold 
       <div className="relative aspect-square overflow-hidden bg-cream">
         <Link href={href} tabIndex={-1} aria-hidden className="absolute inset-0">
           {src
-            ? <Image src={src} alt={p.seo.alt || p.name} fill sizes={SIZES} priority={eager} unoptimized={!canResize(src)} className={`object-cover transition duration-700 ${second ? "md:group-hover:opacity-0" : "group-hover:scale-[1.04]"}`} />
-            : <div className="h-full w-full p-[12%] transition duration-700 group-hover:scale-[1.04]"><ProductArt category={p.category} metal={p.metal} id={`c-${p.id}`} /></div>}
-          {second && <Image src={second} alt="" fill sizes={SIZES} unoptimized={!canResize(second)} className="hidden object-cover opacity-0 transition duration-700 md:block md:group-hover:scale-[1.03] md:group-hover:opacity-100" />}
+            ? <Image src={src} alt={p.seo.alt || p.name} fill sizes={SIZES} priority={eager} unoptimized={!canResize(src)} className={`object-cover transition duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)] ${second ? "md:group-hover:opacity-0" : "group-hover:scale-[1.06]"}`} />
+            : <div className="h-full w-full p-[12%] transition duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06]"><ProductArt category={p.category} metal={p.metal} id={`c-${p.id}`} /></div>}
+          {second && <Image src={second} alt="" fill sizes={SIZES} unoptimized={!canResize(second)} className="hidden scale-[1.02] object-cover opacity-0 transition duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)] md:block md:group-hover:scale-100 md:group-hover:opacity-100" />}
         </Link>
         {labels.length > 0 && (
           <span className="pointer-events-none absolute top-2.5 left-2.5 flex flex-col items-start gap-1">
@@ -49,12 +49,12 @@ export default function ProductCard({ p, cur, placeholder = "", soldOut = "Sold 
             <button type="button" onClick={quick} aria-label={`${o.addToBag}: ${p.name}`}
               className="absolute right-2 bottom-2 grid h-9 w-9 place-items-center rounded-full bg-ivory/95 text-lg leading-none shadow-sm md:hidden">{added ? "✓" : "+"}</button>
             <button type="button" onClick={quick} tabIndex={-1}
-              className="absolute inset-x-2.5 bottom-2.5 hidden translate-y-2 bg-ivory/95 py-2.5 text-[10px] tracking-[0.16em] uppercase opacity-0 backdrop-blur transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 hover:bg-ink hover:text-ivory md:block">{added ? o.added : `+ ${o.addToBag}`}</button>
+              className="absolute inset-x-2.5 bottom-2.5 hidden translate-y-3 bg-ivory/95 py-2.5 text-[10px] tracking-[0.16em] uppercase opacity-0 backdrop-blur transition duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-y-0 group-hover:opacity-100 hover:bg-ink hover:text-ivory md:block">{added ? o.added : `+ ${o.addToBag}`}</button>
           </>
         )}
       </div>
       <Link href={href} className="block">
-        <h3 className="mt-3 text-[13px] leading-snug font-medium tracking-[-0.005em]">{p.name}</h3>
+        <h3 className="mt-3 w-fit text-[13px] leading-snug font-medium tracking-[-0.005em]">{p.name}</h3>
         <p className="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-[12px] tabular-nums">
           <span className={was ? "" : "opacity-70"}>{money(cur, p.price)}</span>
           {was > 0 && <s className="opacity-40">{money(cur, was)}</s>}

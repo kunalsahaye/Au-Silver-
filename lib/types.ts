@@ -103,7 +103,18 @@ export interface Order {
   discount?: number | null;
   status: "new" | "confirmed" | "shipped" | "delivered" | "cancelled";
   created_at: string;
+  /** Set when the order was placed while signed in to a customer account. */
+  customer_id?: string | null;
 }
+
+/** A shopper's address, saved on their account to fill in checkout. */
+export interface AccountAddress { line: string; city: string; state: string; pincode: string }
+/** A shopper's account (separate from the admin login). The password hash never leaves the server. */
+export interface Account {
+  id: string; email: string; name: string; phone: string;
+  address: AccountAddress; created_at: string;
+}
+export interface AccountRow extends Account { password_hash: string }
 
 export interface PageView { path: string; created_at: string }
 

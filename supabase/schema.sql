@@ -37,6 +37,16 @@ create table if not exists orders (
 -- Added later: discount codes on orders.
 alter table orders add column if not exists coupon text;
 alter table orders add column if not exists discount numeric not null default 0;
+-- Added later: orders placed while signed in to a customer account.
+alter table orders add column if not exists customer_id uuid;
+create index if not exists orders_customer_id on orders (customer_id);
+-- Shopper accounts (separate from the admin login). Passwords are stored only as scrypt hashes.
+create table if not exists customers (
+  id uuid primary key default gen_random_uuid(),
+  email text unique not null, name text not null default '', phone text not null default '',
+  address jsonb not null default '{}'::jsonb, password_hash text not null,
+  created_at timestamptz default now()
+);
 -- Email sign-ups from the popup and the footer form.
 create table if not exists subscribers (
   id uuid primary key default gen_random_uuid(),
@@ -59,6 +69,7 @@ alter table orders enable row level security;
 alter table page_views enable row level security;
 alter table subscribers enable row level security;
 alter table reviews enable row level security;
+alter table customers enable row level security;
 
 -- Checkout: save an order and take its items out of stock in one transaction.
 -- Fails with OUT_OF_STOCK:<item name> (and saves nothing) if any item has too little stock.
@@ -72,10 +83,10 @@ begin
     get diagnostics n = row_count;
     if n = 0 then raise exception 'OUT_OF_STOCK:%', it->>'name'; end if;
   end loop;
-  insert into orders (name, email, phone, address, items, total, coupon, discount, status)
+  insert into orders (name, email, phone, address, items, total, coupon, discount, customer_id, status)
   values (p_order->>'name', p_order->>'email', p_order->>'phone', p_order->>'address',
           p_order->'items', (p_order->>'total')::numeric, nullif(p_order->>'coupon', ''),
-          coalesce((p_order->>'discount')::numeric, 0), 'new')
+          coalesce((p_order->>'discount')::numeric, 0), nullif(p_order->>'customer_id', '')::uuid, 'new')
   returning id into new_id;
   return new_id;
 end $$;

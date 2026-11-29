@@ -20,7 +20,7 @@ function accounts(): [string, string, Role][] {
   }
   return list;
 }
-function secret(): string | null {
+export function secret(): string | null {
   const s = process.env.SESSION_SECRET;
   if (s && s.length >= 16) return s;
   return isProd ? null : "dev-only-secret-not-for-production";
