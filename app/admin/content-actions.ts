@@ -215,6 +215,7 @@ export async function saveTheme(fd: FormData) {
     t.headingWeight = fd.get("headingWeight") === "normal" ? "normal" : "bold";
     const cr = str(fd.get("corners"), 10); t.corners = cr === "round" || cr === "soft" ? cr : "square";
     if (fd.get("reset") === "1") Object.assign(t, defaultTheme);
+    t.v = 2;
     c.theme = t;
   });
 }

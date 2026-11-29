@@ -28,7 +28,7 @@ export default function CartDrawer({ cur, freeOver, shipBar, labels }: {
       <aside role="dialog" aria-modal="true" aria-label={labels.title} inert={!open}
         className={`absolute inset-y-0 right-0 flex w-full max-w-[420px] flex-col bg-ivory transition-[translate,box-shadow] duration-[650ms] ease-[cubic-bezier(.16,1,.3,1)] ${open ? "translate-x-0 shadow-2xl" : "translate-x-full"}`}>
         <div className="flex items-center justify-between border-b border-ink/10 px-6 py-5">
-          <p className="text-[11px] tracking-[0.18em] uppercase">{labels.title} <span className="opacity-50">({lines.reduce((a, b) => a + b.qty, 0)})</span></p>
+          <p className="text-[11px] font-medium tracking-[0.18em] uppercase">{labels.title} <span className="opacity-50">({lines.reduce((a, b) => a + b.qty, 0)})</span></p>
           <button type="button" onClick={() => setOpen(false)} aria-label="Close bag" className="-mr-2 grid h-10 w-10 place-items-center hover:opacity-60">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
@@ -36,7 +36,7 @@ export default function CartDrawer({ cur, freeOver, shipBar, labels }: {
         {shipBar && freeOver !== null && freeOver > 0 && lines.length > 0 && (
           <div className="border-b border-ink/10 px-6 py-4 text-xs">
             <p>{total >= freeOver ? labels.done : labels.left.replace("{amount}", fmt(freeOver - total))}</p>
-            <div className="mt-2 h-1 overflow-hidden rounded-full bg-ink/10"><div className="h-full bg-ink transition-all duration-500" style={{ width: `${pct}%` }} /></div>
+            <div className="mt-2 h-px overflow-hidden bg-ink/15"><div className="h-full bg-ink transition-all duration-500" style={{ width: `${pct}%` }} /></div>
           </div>
         )}
         <ul className="flex-1 divide-y divide-ink/10 overflow-y-auto px-6">

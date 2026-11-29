@@ -46,16 +46,31 @@ body { background: var(--ivory); color: var(--ink); font-family: "Inter Variable
 @keyframes fadeUp { from { opacity:0; transform: translateY(18px) } to { opacity:1; transform:none } }
 .fade-up { animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) both; }
 
-.site-theme { --ivory:#fff; --cream:#f4f2ee; --ink:#24140b; --blush:#eeeae5; --burgundy:#24140b; --wine:#2a170d; --gold:#b9894f; --bar:#24140b; --radius:0px; --radius-box:0px; --head-weight:700;
-  --font-head:"Inter Variable",system-ui,sans-serif; --font-body:"Inter Variable",system-ui,sans-serif;
-  background:var(--ivory); color:var(--ink); font-family:var(--font-body); }
-.site-theme h1, .site-theme h2, .site-theme h3, .site-theme .serif { font-family:var(--font-head); font-weight:var(--head-weight); }
-.site-theme .serif { font-style:normal; letter-spacing:-.035em; }
+.site-theme { --ivory:#fff; --cream:#f6f5f3; --ink:#141414; --blush:#e8ecf0; --burgundy:#141414; --wine:#1c1c1e; --gold:#a08a62; --bar:#e8ecf0; --bar-text:#141414; --dark-text:#fff; --radius:0px; --radius-box:0px; --head-weight:400; --head-ls:-0.01em;
+  --font-head:"Cormorant Garamond Variable",Georgia,serif; --font-body:"Inter Variable",system-ui,sans-serif;
+  --line: color-mix(in srgb, var(--ink) 12%, transparent);
+  background:var(--ivory); color:var(--ink); font-family:var(--font-body); font-size:15px; letter-spacing:-.003em; }
+.site-theme h1, .site-theme h2, .site-theme h3, .site-theme .serif { font-family:var(--font-head); font-weight:var(--head-weight); letter-spacing:var(--head-ls); }
+.site-theme h1, .site-theme h2 { line-height:1.08; text-wrap:balance; }
+/* Product names and small headings stay in the clean text face, like a jewellery house's labels. */
+.site-theme h3.label, .site-theme .label { font-family:var(--font-body); font-weight:400; letter-spacing:0; }
+.site-theme .serif { font-style:normal; }
 .site-theme .italic { font-style:normal; }
-.site-theme .btn { border-radius:var(--radius); }
-.site-theme .btn-dark:hover { background:var(--burgundy); filter:brightness(1.15); }
-.site-theme .field { border-radius:min(var(--radius), 12px); }
+.site-theme .eyebrow { font-size:11px; font-weight:500; letter-spacing:.18em; }
+.site-theme .btn { border-radius:var(--radius); font-size:11px; font-weight:500; letter-spacing:.16em; padding:1rem 2rem; min-height:48px; }
+.site-theme .btn-dark:hover { background:color-mix(in srgb, var(--ink) 82%, #fff); }
+.site-theme .btn-line { border-color: color-mix(in srgb, currentColor 55%, transparent); }
+.site-theme .field { border-radius:min(var(--radius), 12px); border-color: color-mix(in srgb, var(--ink) 22%, transparent); padding:.85rem 1rem; }
 .site-theme .rounded-box { border-radius:var(--radius-box); }
+/* A quiet uppercase link with a hairline beneath, used for "Shop now" style calls. */
+.cta-link { display:inline-flex; align-items:center; gap:.5rem; font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; padding-bottom:4px;
+  background-image: linear-gradient(currentColor, currentColor); background-repeat:no-repeat; background-position: 0 100%; background-size: 100% 1px; transition: background-size .55s var(--ease-lux); }
+.cta-link:hover { background-size: 30% 1px; }
+/* Section headings: centred, light, with an optional small line above. */
+.sec-head { text-align:center; margin: 0 auto 3rem; max-width: 46rem; }
+.sec-head h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); }
+.sec-head p { margin-top: .9rem; font-size: 14px; line-height: 1.7; opacity: .65; }
+.hairline { border-color: var(--line); }
 .no-scrollbar::-webkit-scrollbar { display:none; }
 .no-scrollbar { scrollbar-width:none; }
 
@@ -70,19 +85,21 @@ body { background: var(--ivory); color: var(--ink); font-family: "Inter Variable
 @keyframes pageIn { from { opacity:0 } to { opacity:1 } }
 .page-in { animation: pageIn .7s var(--ease-lux) both; }
 /* Hairline underline that draws in from the left on hover. */
-.u-line, .site-theme header nav a, .site-theme footer nav a, .site-theme footer .links a {
+.u-line, .site-theme header nav[aria-label="Main"] a, .site-theme footer nav a, .site-theme footer .links a {
   background-image: linear-gradient(currentColor, currentColor); background-repeat:no-repeat; background-position: 0 100%; background-size: 0 1px;
   padding-bottom: 2px; transition: background-size .55s var(--ease-lux), opacity .4s var(--ease-lux); }
-.u-line:hover, .u-line:focus-visible, .site-theme header nav a:hover, .site-theme footer nav a:hover, .site-theme footer .links a:hover { background-size: 100% 1px; }
+.u-line:hover, .u-line:focus-visible, .site-theme header nav[aria-label="Main"] a:hover, .site-theme footer nav a:hover, .site-theme footer .links a:hover { background-size: 100% 1px; }
 .u-line-on { background-size: 100% 1px; }
 .u-line-on:hover { background-size: 0 1px; background-position: 100% 100%; }
 /* Header settles into a slimmer bar once the page scrolls. */
 .hdr { transition: box-shadow .6s var(--ease-lux), background-color .6s var(--ease-lux); }
 .hdr-in { transition: padding .6s var(--ease-lux); }
-.hdr[data-scrolled="true"] { box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 10px 30px -18px rgba(0,0,0,.25); }
-.hdr[data-scrolled="true"] .hdr-in { padding-top: .6rem; padding-bottom: .6rem; }
+.hdr[data-scrolled="true"] { box-shadow: 0 1px 0 rgba(0,0,0,.03), 0 12px 30px -22px rgba(0,0,0,.18); }
+.hdr[data-scrolled="true"] .hdr-in { padding-top: .55rem; padding-bottom: .55rem; }
 .hdr .logo { transition: transform .6s var(--ease-lux); transform-origin: center; }
-.hdr[data-scrolled="true"] .logo { transform: scale(.9); }
+.hdr[data-scrolled="true"] .logo { transform: scale(.82); }
+.hdr[data-scrolled="true"] .hdr-nav-pad { padding-bottom: .7rem; }
+.hdr-nav-pad { transition: padding .6s var(--ease-lux); }
 /* Menus: the submenu drifts down into place; the mobile menu and search panel unfold. */
 .menu-pop { transform: translate3d(0, 8px, 0); transition: opacity .4s var(--ease-lux), transform .5s var(--ease-soft), visibility .4s; }
 .group:hover > .menu-pop, .group:focus-within > .menu-pop { visibility:visible; opacity:1; transform:none; }

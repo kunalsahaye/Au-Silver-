@@ -53,7 +53,7 @@ function Inner({ me, currency, live, shipping, w, extras }: Props) {
   const pct = freeOver ? Math.min(100, (subtotal / freeOver) * 100) : 0;
   if (placed) return (
     <div className="mx-auto max-w-xl px-5 py-28 text-center">
-      <h1 className="serif text-5xl italic">{w.orderPlacedTitle}</h1>
+      <h1 className="text-[44px] md:text-[56px]">{w.orderPlacedTitle}</h1>
       {placed.startsWith("AU-") && <p className="mt-6 text-[11px] tracking-[0.16em] uppercase opacity-60">Order number <span className="font-mono text-sm tracking-normal opacity-100">{placed}</span></p>}
       <p className="mt-4 opacity-70">{w.orderPlaced}</p>
       <p className="mt-2 text-sm opacity-60">Please keep your order number for any questions.</p>
@@ -61,31 +61,31 @@ function Inner({ me, currency, live, shipping, w, extras }: Props) {
     </div>
   );
   return (
-    <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.3fr_1fr]">
+    <div className="mx-auto grid max-w-[1280px] gap-12 px-6 py-12 md:grid-cols-[1.3fr_1fr] md:gap-20 md:px-10 md:py-16">
       <div>
-        <h1 className="serif text-5xl italic">{w.bagTitle}</h1>
+        <h1 className="text-[44px] md:text-[56px]">{w.bagTitle}</h1>
         {extras.shipBar && lines.length > 0 && freeOver !== null && freeOver > 0 && !applied?.freeShipping && (
-          <div className="mt-6 rounded-box bg-cream p-4 text-sm">
+          <div className="mt-6 rounded-box bg-blush p-5 text-[13px]">
             <p>{subtotal >= freeOver ? w.freeShipDone : w.freeShipLeft.replace("{amount}", fmt(freeOver - subtotal))}</p>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-black/10"><div className="h-full bg-ink transition-all" style={{ width: `${pct}%` }} /></div>
+            <div className="mt-3 h-px overflow-hidden bg-black/15"><div className="h-full bg-ink transition-all" style={{ width: `${pct}%` }} /></div>
           </div>
         )}
         {!lines.length && <p className="mt-8 opacity-60">{w.bagEmpty} <Link href="/shop" className="underline">{w.shopAllTitle} →</Link></p>}
-        <ul className="mt-8 divide-y divide-ink/10">
+        <ul className="mt-8 divide-y divide-[var(--line)] border-y border-[var(--line)]">
           {lines.map((l) => (
-            <li key={l.slug} className="flex items-center justify-between gap-4 py-5">
-              <div><Link href={`/product/${l.slug}`} className="serif text-xl italic">{l.name}</Link><p className="text-sm opacity-60">{fmt(l.price)}{l.stock <= 3 && ` · only ${l.stock} left`}</p></div>
-              <div className="flex items-center gap-3">
-                <button onClick={() => setQty(l.slug, l.qty - 1)} className="h-8 w-8 rounded-full border border-ink/20">−</button>
-                <span className="w-5 text-center text-sm">{l.qty}</span>
-                <button disabled={l.qty >= l.stock} onClick={() => setQty(l.slug, l.qty + 1)} className="h-8 w-8 rounded-full border border-ink/20 disabled:opacity-30">+</button>
+            <li key={l.slug} className="flex items-center justify-between gap-4 py-6">
+              <div><Link href={`/product/${l.slug}`} className="serif text-[24px] leading-tight">{l.name}</Link><p className="mt-1 text-[13px] opacity-60">{fmt(l.price)}{l.stock <= 3 && ` · only ${l.stock} left`}</p></div>
+              <div className="flex items-center border border-[var(--line)]">
+                <button onClick={() => setQty(l.slug, l.qty - 1)} aria-label={`One less ${l.name}`} className="h-10 w-10">−</button>
+                <span className="w-6 text-center text-sm tabular-nums">{l.qty}</span>
+                <button disabled={l.qty >= l.stock} onClick={() => setQty(l.slug, l.qty + 1)} aria-label={`One more ${l.name}`} className="h-10 w-10 disabled:opacity-30">+</button>
               </div>
             </li>
           ))}
         </ul>
         {lines.length > 0 && suggest.length > 0 && (
           <div className="mt-10">
-            <h2 className="mb-4 text-xl tracking-[-0.02em]">{extras.upsellTitle}</h2>
+            <h2 className="mb-5 text-[28px]">{extras.upsellTitle}</h2>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
               {suggest.map((u) => (
                 <div key={u.slug} className="text-xs">
@@ -102,13 +102,13 @@ function Inner({ me, currency, live, shipping, w, extras }: Props) {
         )}
       </div>
       {lines.length > 0 && (
-        <form ref={form} action={placeOrder} className="space-y-3 self-start rounded-[2rem] bg-cream p-8">
+        <form ref={form} action={placeOrder} className="space-y-3 self-start rounded-box border border-[var(--line)] bg-cream p-6 md:p-10">
           {sp.get("error") && <p role="alert" className="text-sm text-[#9a3b2f]">{ERRORS[sp.get("error")!] ?? "Please complete all required fields."}</p>}
           {soldOut && <p className="text-sm text-burgundy">Sorry, {soldOut} just sold out or has too little stock. Please adjust your bag.</p>}
           <input type="hidden" name="items" value={JSON.stringify(lines.map(({ slug, qty }) => ({ slug, qty })))} />
           <input type="hidden" name="coupon" value={applied?.code ?? ""} />
           <div className="flex items-baseline justify-between gap-3">
-            <p className="text-[11px] tracking-[0.16em] uppercase opacity-60">Contact</p>
+            <p className="text-[11px] font-medium tracking-[0.16em] uppercase">Contact</p>
             {me
               ? <p className="text-[11px] opacity-60">Signed in as {me.email}</p>
               : <Link href="/account/login?next=/cart" className="u-line u-line-on text-[11px] opacity-70">Have an account? Sign in</Link>}
@@ -116,7 +116,7 @@ function Inner({ me, currency, live, shipping, w, extras }: Props) {
           <F label="Full name"><input name="name" defaultValue={me?.name} autoComplete="name" className="field" required maxLength={100} /></F>
           <F label="Email"><input name="email" type="email" defaultValue={me?.email} autoComplete="email" className="field" required maxLength={150} /></F>
           <F label="Mobile number" hint="10 digits, for delivery updates"><input name="phone" defaultValue={me?.phone} type="tel" inputMode="tel" autoComplete="tel-national" className="field" required pattern="^(\+?91\s?|0)?[6-9][0-9]{4}\s?[0-9]{5}$" title="A 10-digit Indian mobile number" /></F>
-          <p className="pt-3 text-[11px] tracking-[0.16em] uppercase opacity-60">Delivery address</p>
+          <p className="pt-4 text-[11px] font-medium tracking-[0.16em] uppercase">Delivery address</p>
           <F label="House, street and area"><textarea name="address" defaultValue={me?.address} rows={2} autoComplete="street-address" className="field" required maxLength={300} /></F>
           <div className="grid grid-cols-2 gap-3">
             <F label="City"><input name="city" defaultValue={me?.city} autoComplete="address-level2" className="field" required maxLength={80} /></F>
@@ -138,7 +138,7 @@ function Inner({ me, currency, live, shipping, w, extras }: Props) {
             <div className="flex justify-between"><span>Shipping</span><span>{ship ? fmt(ship) : "Free"}</span></div>
             {ship > 0 && freeOver !== null && !extras.shipBar && <p className="text-xs opacity-60">Add {fmt(freeOver - subtotal)} more for free shipping.</p>}
           </div>
-          <div className="flex justify-between text-lg"><span>Total</span><span>{fmt(total)}</span></div>
+          <div className="flex items-baseline justify-between border-t border-[var(--line)] pt-4"><span className="text-[11px] font-medium tracking-[0.16em] uppercase">Total</span><span className="text-[20px] tabular-nums">{fmt(total)}</span></div>
           <PlaceButton label={w.placeOrder} />
           <p className="text-xs opacity-50">{w.orderNote}</p>
         </form>

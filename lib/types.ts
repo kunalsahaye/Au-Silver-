@@ -136,6 +136,8 @@ export type SectionKey = "slides" | "bestsellers" | "categories" | "story" | "mo
 export interface Theme {
   background: string; text: string; soft: string; soft2: string; dark: string; accent: string; gold: string; bar: string;
   headingFont: string; bodyFont: string; headingWeight: "bold" | "normal"; corners: "square" | "soft" | "round";
+  /** 2 = the Maison look. Shops still on the untouched first look move to it automatically. */
+  v?: number;
 }
 /** A picture tile with a link (gift guide). */
 export interface Tile { id: string; title: string; text: string; image: string; href: string }

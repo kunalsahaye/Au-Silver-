@@ -10,7 +10,7 @@ export default async function AuthShell({ eyebrow, title, intro, photo, children
   const piece = photo ? null : (await getProducts()).find((p) => p.featured && p.image_url) ?? (await getProducts()).find((p) => p.image_url);
   const src = photo || piece?.image_url || "";
   return (
-    <div className="mx-auto grid min-h-[calc(100vh-140px)] max-w-[1280px] md:grid-cols-2">
+    <div className="mx-auto grid min-h-[calc(100vh-150px)] max-w-[1440px] md:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-cream md:block">
         {src
           ? <Image src={src} alt="" fill priority sizes="50vw" unoptimized={!canResize(src)} className="auth-photo object-cover" />
@@ -19,7 +19,7 @@ export default async function AuthShell({ eyebrow, title, intro, photo, children
       <div className="flex items-center px-6 py-16 md:px-16 lg:px-24">
         <div className="w-full max-w-md">
           <p className="eyebrow fade-up opacity-60">{eyebrow}</p>
-          <h1 className="fade-up mt-4 text-5xl tracking-[-0.045em] [animation-delay:80ms] md:text-6xl">{title}</h1>
+          <h1 className="fade-up mt-4 text-[44px] [animation-delay:80ms] md:text-[56px]">{title}</h1>
           <p className="fade-up mt-4 text-sm leading-relaxed opacity-70 [animation-delay:160ms]">{intro}</p>
           <div className="fade-up mt-10 [animation-delay:240ms]">{children}</div>
         </div>

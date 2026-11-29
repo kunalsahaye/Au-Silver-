@@ -55,29 +55,30 @@ export default async function ProductPage({ params }: P) {
   const rows = ([["Material", p.material], ["Finish", p.finish], ["Metal tone", p.metal], ["Stone", p.seo.stone], ["Weight", p.seo.weight], ["Size", p.seo.size], ["Category", catName], ["Availability", p.stock > 0 ? "In stock" : w.soldOut]] as [string, string | undefined][]).filter((r): r is [string, string] => !!r[1]);
   const crumbs: [string, string][] = [["Home", "/"], [w.shopAllTitle, "/shop"], ...(parent ? [[parent.name, `/shop/${parent.slug}`] as [string, string]] : []), [catName, `/shop/${p.category}`], [p.name, `/product/${p.slug}`]];
   return (
-    <div className="mx-auto max-w-7xl px-5 py-12">
+    <div className="mx-auto max-w-[1440px] px-6 py-10 md:px-10 md:py-14">
       <JsonLd data={productLd(p, c, base, catName, reviews)} />
       <JsonLd data={breadcrumbLd(base, crumbs)} />
-      <nav aria-label="Breadcrumb" className="eyebrow mb-8 opacity-60">
+      <nav aria-label="Breadcrumb" className="eyebrow mb-8 opacity-55">
         {crumbs.slice(1, -1).map(([n, h], i) => <span key={h}>{i > 0 && " › "}<Link href={h}>{n}</Link></span>)}
       </nav>
-      <div className="grid gap-12 md:grid-cols-2">
+      <div className="grid gap-10 md:grid-cols-[1.2fr_1fr] md:gap-16 lg:gap-24">
         {photos.length ? <Gallery photos={photos} name={alt} /> : s.productPlaceholder ? (
-          <div className="aspect-square overflow-hidden rounded-[2rem] bg-gradient-to-b from-blush to-cream">
+          <div className="aspect-square overflow-hidden bg-cream">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={s.productPlaceholder} alt={alt} className="h-full w-full object-cover" />
           </div>
         ) : (
-          <div className="aspect-square overflow-hidden rounded-[2rem] bg-gradient-to-b from-blush to-cream p-12"><ProductArt category={p.category} metal={p.metal} id={`pdp-${p.id}`} /></div>
+          <div className="aspect-square overflow-hidden bg-cream p-[18%]"><ProductArt category={p.category} metal={p.metal} id={`pdp-${p.id}`} /></div>
         )}
-        <div>
-          <h1 className="serif text-5xl leading-tight italic">{p.name}</h1>
+        <div className="md:sticky md:top-40 md:self-start md:pt-4">
+          <p className="eyebrow mb-4 opacity-55">{catName}</p>
+          <h1 className="text-[40px] leading-[1.05] md:text-[52px]">{p.name}</h1>
           {reviews.length > 0 && <a href="#reviews" className="mt-2 inline-flex items-center gap-2 text-xs"><span className="text-gold">{"★".repeat(Math.round(avg))}<span className="opacity-25">{"★".repeat(5 - Math.round(avg))}</span></span><span className="underline opacity-60">{reviews.length} review{reviews.length === 1 ? "" : "s"}</span></a>}
-          <p className="mt-5 max-w-md leading-relaxed opacity-75">{p.description}</p>
-          <dl className="mt-8 divide-y divide-ink/10 border-y border-ink/10 text-sm">
+          <p className="mt-5 max-w-md text-[14px] leading-[1.8] opacity-70">{p.description}</p>
+          <dl className="mt-8 divide-y divide-[var(--line)] border-y border-[var(--line)] text-[13px]">
             {rows.map(([k, v]) => <div key={k} className="flex justify-between py-3"><dt className="opacity-60">{k}</dt><dd className="font-medium capitalize">{v}</dd></div>)}
           </dl>
-          <p className="mt-8 flex flex-wrap items-baseline gap-x-3 text-3xl tabular-nums">
+          <p className="mt-8 flex flex-wrap items-baseline gap-x-3 text-[22px] tabular-nums">
             {money(s.currency, p.price)}
             {was > 0 && <><s className="text-lg opacity-40">{money(s.currency, was)}</s><span className="bg-ink px-2 py-1 text-[10px] tracking-[0.14em] text-ivory uppercase">Save {Math.round((1 - p.price / was) * 100)}%</span></>}
           </p>
@@ -97,23 +98,23 @@ export default async function ProductPage({ params }: P) {
             {waNum && <a href={`https://wa.me/${waNum}?text=${encodeURIComponent(`Hi! I'd like to know more about ${p.name}: ${base}/product/${p.slug}`)}`} target="_blank" rel="noopener" className="text-[11px] tracking-[0.12em] uppercase underline-offset-4 hover:underline">Ask on WhatsApp</a>}
             {sized && hasPage("size-guide") && <Link href="/size-guide" className="text-[11px] tracking-[0.12em] uppercase underline-offset-4 hover:underline">Size guide</Link>}
           </div>
-          <div className="mt-8 divide-y divide-ink/10 border-y border-ink/10 text-sm">
+          <div className="mt-8 divide-y divide-[var(--line)] border-y border-[var(--line)] text-[13px]">
             {[
               ["Delivery", `Delivered across India in ${s.deliveryDays || "3-7"} working days, gift boxed.`, "shipping"],
               ["Returns and exchanges", `Easy returns within ${s.returnDays || "7"} days of delivery.`, "returns"],
               ["Caring for silver", "Keep it dry, put it on after perfume and wipe it with a soft cloth after wearing.", "care"],
             ].map(([t, d, slug]) => (
               <details key={t} className="group py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between">{t}<span aria-hidden className="text-lg font-light transition group-open:rotate-45">+</span></summary>
+                <summary className="flex cursor-pointer list-none items-center justify-between text-[11px] font-medium tracking-[0.16em] uppercase">{t}<span aria-hidden className="text-lg font-light transition group-open:rotate-45">+</span></summary>
                 <p className="mt-2 text-[13px] leading-relaxed opacity-70">{d} {hasPage(slug) && <Link href={`/${slug}`} className="underline">Read more</Link>}</p>
               </details>
             ))}
           </div>
         </div>
       </div>
-      <section id="reviews" className="mt-24 grid gap-10 border-t border-black/10 pt-12 md:grid-cols-[1fr_2fr]">
+      <section id="reviews" className="mt-24 grid gap-10 border-t border-[var(--line)] pt-16 md:grid-cols-[1fr_2fr]">
         <div>
-          <h2 className="text-3xl tracking-[-0.03em]">Reviews</h2>
+          <h2 className="text-[34px]">Reviews</h2>
           {reviews.length > 0
             ? <p className="mt-3 text-sm"><span className="text-4xl font-light">{avg.toFixed(1)}</span> <span className="opacity-60">out of 5 · {reviews.length} review{reviews.length === 1 ? "" : "s"}</span></p>
             : <p className="mt-3 text-sm opacity-60">No reviews yet. Bought this piece? Tell others what you think.</p>}
@@ -131,18 +132,18 @@ export default async function ProductPage({ params }: P) {
       </section>
       {pairs.length > 0 && (
         <div className="mt-24">
-          <h2 className="mb-8 text-3xl tracking-[-0.03em]">{pl.upsell.productTitle}</h2>
-          <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">{pairs.map((r) => <ProductCard key={r.id} p={r} cur={s.currency} placeholder={s.productPlaceholder} soldOut={w.soldOut} />)}</div>
+          <h2 className="mb-10 text-center text-[34px] md:text-[42px]">{pl.upsell.productTitle}</h2>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-4 md:gap-x-6">{pairs.map((r) => <ProductCard key={r.id} p={r} cur={s.currency} placeholder={s.productPlaceholder} soldOut={w.soldOut} />)}</div>
         </div>
       )}
       {related.length > 0 && (
         <div className="mt-24">
-          <h2 className="serif mb-8 text-3xl italic">{w.relatedTitle}</h2>
-          <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">{related.map((r) => <ProductCard key={r.id} p={r} cur={s.currency} placeholder={s.productPlaceholder} soldOut={w.soldOut} />)}</div>
+          <h2 className="mb-10 text-center text-[34px] md:text-[42px]">{w.relatedTitle}</h2>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-4 md:gap-x-6">{related.map((r) => <ProductCard key={r.id} p={r} cur={s.currency} placeholder={s.productPlaceholder} soldOut={w.soldOut} />)}</div>
         </div>
       )}
-      {reels.length > 0 && <div className="-mx-5 mt-12"><Reels reels={reels} title={w.reelsTitle} eyebrow={w.reelsEyebrow} /></div>}
-      {pl.recent.on && <div className="-mx-5"><RecentlyViewed current={p.slug} all={minis} title={pl.recent.title} /></div>}
+      {reels.length > 0 && <div className="-mx-6 mt-12 md:-mx-10"><Reels reels={reels} title={w.reelsTitle} eyebrow={w.reelsEyebrow} /></div>}
+      {pl.recent.on && <div className="-mx-6 md:-mx-10"><RecentlyViewed current={p.slug} all={minis} title={pl.recent.title} /></div>}
       {pl.stickyBuy.on && <StickyBuy slug={p.slug} name={p.name} price={p.price} image={thumb} priceText={money(s.currency, p.price)} soldOut={p.stock <= 0} labels={[w.addToBag, w.addedToBag, w.soldOut]} />}
     </div>
   );

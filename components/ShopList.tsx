@@ -59,36 +59,36 @@ export default async function ShopList({ c, cat, q }: { c: Content; cat: Categor
     ...(q.min || q.max ? [[`${q.min ? money(s.currency, Number(q.min)) : s.currency + "0"} – ${q.max ? money(s.currency, Number(q.max)) : "any"}`, { min: undefined, max: undefined }] as [string, Partial<ShopQuery>]] : []),
     ...(q.stock === "in" ? [[w.inStockOnly, { stock: undefined }] as [string, Partial<ShopQuery>]] : []),
   ];
-  const chip = (on: boolean) => `eyebrow whitespace-nowrap rounded-full border px-4 py-2.5 ${on ? "border-ink bg-ink text-ivory" : "border-ink/20 hover:border-ink"}`;
+  const chip = (on: boolean) => `eyebrow whitespace-nowrap py-2 u-line ${on ? "u-line-on" : "opacity-60 hover:opacity-100"}`;
   const top = c.categories.filter((x) => !x.parent);
   const children = cat ? c.categories.filter((x) => x.parent === (cat.parent || cat.slug)) : [];
   const crumbs: [string, string][] = [["Home", "/"], [w.shopAllTitle, "/shop"], ...(parent ? [[parent.name, `/shop/${parent.slug}`] as [string, string]] : []), ...(cat ? [[cat.name, path] as [string, string]] : [])];
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-12">
+    <div className="mx-auto max-w-[1440px] px-6 py-12 md:px-10 md:py-16">
       <JsonLd data={breadcrumbLd(base, crumbs)} />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "ItemList", name: cat?.name ?? w.shopAllTitle,
         itemListElement: shown.map((p, i) => ({ "@type": "ListItem", position: (page - 1) * PER_PAGE + i + 1, url: `${base}/product/${p.slug}`, name: p.name })),
       }} />
-      <nav aria-label="Breadcrumb" className="eyebrow mb-6 opacity-60">
+      <nav aria-label="Breadcrumb" className="eyebrow mb-6 text-center opacity-60">
         {crumbs.map(([n, h], i) => <span key={h}>{i > 0 && " › "}{i < crumbs.length - 1 ? <Link href={h}>{n}</Link> : <span aria-current="page">{n}</span>}</span>)}
       </nav>
-      <h1 className="serif text-5xl italic md:text-6xl">{cat?.name ?? (term ? `“${q.q}”` : w.shopAllTitle)}</h1>
-      {cat?.description && <p className="mt-4 max-w-2xl leading-relaxed opacity-75">{cat.description}</p>}
+      <h1 className="text-center text-[42px] md:text-[60px]">{cat?.name ?? (term ? `“${q.q}”` : w.shopAllTitle)}</h1>
+      {cat?.description && <p className="mx-auto mt-4 max-w-2xl text-center text-[14px] leading-[1.8] opacity-70">{cat.description}</p>}
 
-      <div className="no-scrollbar mt-8 flex gap-2 overflow-x-auto pb-1">
+      <div className="no-scrollbar mt-10 flex gap-8 overflow-x-auto pb-1 md:justify-center">
         <Link href={href({}, "/shop")} className={chip(!cat)}>All</Link>
         {top.map((x) => <Link key={x.slug} href={href({}, `/shop/${x.slug}`)} className={chip(cat?.slug === x.slug || parent?.slug === x.slug)}>{x.name}</Link>)}
       </div>
       {children.length > 0 && (
-        <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1">
+        <div className="no-scrollbar mt-3 flex gap-8 overflow-x-auto pb-1 md:justify-center">
           <Link href={href({}, `/shop/${cat!.parent || cat!.slug}`)} className={chip(!cat!.parent)}>All {(parent ?? cat)!.name}</Link>
           {children.map((x) => <Link key={x.slug} href={href({}, `/shop/${x.slug}`)} className={chip(cat?.slug === x.slug)}>{x.name}</Link>)}
         </div>
       )}
 
-      <div className="sticky top-[65px] z-20 -mx-5 mt-8 border-y border-ink/10 bg-ivory/95 px-5 backdrop-blur md:static md:mx-0 md:bg-transparent md:px-0 md:backdrop-blur-none">
+      <div className="sticky top-[65px] z-20 -mx-6 mt-10 border-y border-[var(--line)] bg-ivory/95 px-6 backdrop-blur md:static md:mx-0 md:bg-transparent md:px-0 md:backdrop-blur-none">
         <form action={path} className="hidden items-center gap-6 py-3 text-[11px] tracking-[0.08em] uppercase md:flex">
           <SubmitOnChange />
           {q.q && <input type="hidden" name="q" value={q.q} />}
@@ -131,14 +131,14 @@ export default async function ShopList({ c, cat, q }: { c: Content; cat: Categor
       {active.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-2">
           {active.map(([label, drop]) => (
-            <Link key={label} href={href(drop)} className="flex items-center gap-2 rounded-full border border-ink/20 px-3 py-1.5 text-[11px] hover:border-ink">{label}<span aria-hidden className="opacity-50">×</span><span className="sr-only">Remove filter</span></Link>
+            <Link key={label} href={href(drop)} className="flex items-center gap-2 border border-[var(--line)] px-3 py-1.5 text-[11px] hover:border-ink">{label}<span aria-hidden className="opacity-50">×</span><span className="sr-only">Remove filter</span></Link>
           ))}
           <Link href={path} className="ml-1 text-[11px] underline opacity-60">Clear all</Link>
         </div>
       )}
 
       <h2 className="sr-only">{cat?.name ?? w.shopAllTitle}: {list.length} {w.pieces}</h2>
-      <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+      <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
         {shown.map((p, i) => <ProductCard key={p.id} eager={i < 4} p={p} cur={s.currency} placeholder={s.productPlaceholder} soldOut={w.soldOut} />)}
       </div>
       {!list.length && <p className="py-20 text-center opacity-60">{w.emptyList}</p>}
@@ -146,7 +146,7 @@ export default async function ShopList({ c, cat, q }: { c: Content; cat: Categor
         <nav aria-label="Pages" className="mt-12 flex justify-center gap-2">
           {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
             <Link key={n} href={n === 1 ? href({}) : `${href({})}${href({}).includes("?") ? "&" : "?"}page=${n}`} aria-current={n === page ? "page" : undefined}
-              className={`grid h-11 w-11 place-items-center rounded-full border ${n === page ? "border-ink bg-ink text-ivory" : "border-ink/20"}`}>{n}</Link>
+              className={`grid h-11 w-11 place-items-center border text-[13px] ${n === page ? "border-ink bg-ink text-ivory" : "border-[var(--line)] hover:border-ink"}`}>{n}</Link>
           ))}
         </nav>
       )}
