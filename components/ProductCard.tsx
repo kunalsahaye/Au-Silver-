@@ -40,26 +40,26 @@ export default function ProductCard({ p, cur, placeholder = "", soldOut = "Sold 
         </Link>
         {labels.length > 0 && (
           <span className="pointer-events-none absolute top-2.5 left-2.5 flex flex-col items-start gap-1">
-            {labels.map((l) => <span key={l} className={`px-2 py-1 text-[10px] leading-none tracking-[0.14em] uppercase ${l.startsWith("Sale") ? "bg-ink text-ivory" : "bg-ivory/95 text-ink"}`}>{l}</span>)}
+            {labels.map((l) => <span key={l} className={`px-2 py-1 text-[9px] leading-none font-medium tracking-[0.16em] uppercase ${l.startsWith("Sale") ? "bg-ink text-ivory" : "bg-ivory/90 text-ink"}`}>{l}</span>)}
           </span>
         )}
         <span className="absolute top-2 right-2 transition md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100"><WishHeart slug={p.slug} name={p.name} /></span>
         {o.quickAdd && !out && cart && (
           <>
             <button type="button" onClick={quick} aria-label={`${o.addToBag}: ${p.name}`}
-              className="absolute right-2 bottom-2 grid h-9 w-9 place-items-center rounded-full bg-ivory/95 text-lg leading-none shadow-sm md:hidden">{added ? "✓" : "+"}</button>
+              className="absolute right-2 bottom-2 grid h-9 w-9 place-items-center rounded-full bg-ivory/95 text-lg leading-none font-light md:hidden">{added ? "✓" : "+"}</button>
             <button type="button" onClick={quick} tabIndex={-1}
-              className="absolute inset-x-2.5 bottom-2.5 hidden translate-y-3 bg-ivory/95 py-2.5 text-[10px] tracking-[0.16em] uppercase opacity-0 backdrop-blur transition duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-y-0 group-hover:opacity-100 hover:bg-ink hover:text-ivory md:block">{added ? o.added : `+ ${o.addToBag}`}</button>
+              className="absolute inset-x-3 bottom-3 hidden translate-y-3 bg-ivory/95 py-3 text-[10px] font-medium tracking-[0.18em] uppercase opacity-0 backdrop-blur transition duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-y-0 group-hover:opacity-100 hover:bg-ink hover:text-ivory md:block">{added ? o.added : `+ ${o.addToBag}`}</button>
           </>
         )}
       </div>
       <Link href={href} className="block">
-        <h3 className="mt-3 w-fit text-[13px] leading-snug font-medium tracking-[-0.005em]">{p.name}</h3>
-        <p className="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-[12px] tabular-nums">
-          <span className={was ? "" : "opacity-70"}>{money(cur, p.price)}</span>
+        <h3 className="label mx-auto mt-4 w-fit text-center text-[13px] leading-snug">{p.name}</h3>
+        <p className="mt-1 flex flex-wrap items-baseline justify-center gap-x-2 text-[13px] tabular-nums">
+          <span className={was ? "" : "opacity-60"}>{money(cur, p.price)}</span>
           {was > 0 && <s className="opacity-40">{money(cur, was)}</s>}
         </p>
-        {low && <p className="mt-1 text-[11px] text-[#9a3b2f]">{o.lowStock.text.replace("{n}", String(p.stock))}</p>}
+        {low && <p className="mt-1 text-center text-[11px] text-[#9a3b2f]">{o.lowStock.text.replace("{n}", String(p.stock))}</p>}
       </Link>
     </div>
   );

@@ -12,7 +12,7 @@ export default function RichText({ text, faq = false }: { text: string; faq?: bo
         <div>
           {named.length > 1 && (
             <nav aria-label="FAQ topics" className="no-scrollbar -mx-5 mb-10 flex gap-2 overflow-x-auto px-5">
-              {named.map((g) => <a key={g.topic} href={`#${id(g.topic)}`} className="rounded-full border border-ink/20 px-4 py-2 text-[11px] tracking-[0.12em] whitespace-nowrap uppercase hover:border-ink">{g.topic}</a>)}
+              {named.map((g) => <a key={g.topic} href={`#${id(g.topic)}`} className="border border-[var(--line)] px-4 py-2 text-[11px] tracking-[0.12em] whitespace-nowrap uppercase hover:border-ink">{g.topic}</a>)}
             </nav>
           )}
           <div className="space-y-14">

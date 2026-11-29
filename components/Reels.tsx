@@ -41,7 +41,7 @@ function ReelCard({ r }: { r: Reel }) {
       {(r.caption || r.href) && (
         <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-12 text-white">
           {r.caption && <p className="line-clamp-2 text-xs leading-snug">{r.caption}</p>}
-          {r.href && <Link href={r.href} className="mt-2 inline-block border border-white px-3 py-1.5 text-[10px] tracking-widest uppercase">Shop this</Link>}
+          {r.href && <Link href={r.href} className="cta-link mt-3">Shop this</Link>}
         </figcaption>
       )}
     </figure>
@@ -71,12 +71,12 @@ export default function Reels({ reels, title, eyebrow, follow }: { reels: Reel[]
   const btn = "grid h-11 w-11 place-items-center rounded-full border border-ink/20 transition hover:border-ink hover:bg-ink hover:text-ivory disabled:pointer-events-none disabled:opacity-25";
   const scrolls = pos.view < 99.5;
   return (
-    <section className="mx-auto max-w-[1280px] px-6 py-16" aria-roledescription="carousel" aria-label={title}>
-      {eyebrow && <p className="mb-3 text-[10px] tracking-[0.22em] uppercase opacity-50">{eyebrow}</p>}
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 className="text-4xl tracking-[-0.045em] md:text-5xl">{title}</h2>
+    <section className="mx-auto max-w-[1440px] px-6 py-20 md:px-10 md:py-24" aria-roledescription="carousel" aria-label={title}>
+      {eyebrow && <p className="eyebrow mb-4 opacity-60">{eyebrow}</p>}
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <h2 className="text-[34px] md:text-[46px]">{title}</h2>
         <div className="flex items-center gap-5">
-          {follow && <a href={follow.href} target="_blank" rel="noopener" className="border-b border-ink pb-1 text-[11px] tracking-[0.12em] uppercase">Follow {follow.label} →</a>}
+          {follow && <a href={follow.href} target="_blank" rel="noopener" className="cta-link">Follow {follow.label}</a>}
           {scrolls && (
             <div className="hidden gap-2 md:flex">
               <button type="button" onClick={() => go(-1)} disabled={pos.start} aria-label="Previous reels" className={btn}><Arrow dir={-1} /></button>
@@ -85,7 +85,7 @@ export default function Reels({ reels, title, eyebrow, follow }: { reels: Reel[]
           )}
         </div>
       </div>
-      <div ref={row} className="no-scrollbar -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-2">
+      <div ref={row} className="no-scrollbar -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-2 md:-mx-10 md:scroll-px-10 md:px-10">
         {reels.map((r) => !r.media && !r.poster && igCode(r.instagram) ? <InstagramReel key={r.id} code={igCode(r.instagram)} caption={r.caption} /> : <ReelCard key={r.id} r={r} />)}
       </div>
       {scrolls && (

@@ -19,7 +19,7 @@ export default function RecentlyViewed({ current, all, title }: { current?: stri
   if (!shown.length) return null;
   return (
     <section className="mx-auto max-w-7xl px-5 py-12">
-      <h2 className="mb-6 text-2xl tracking-[-0.03em]">{title}</h2>
+      <h2 className="mb-8 text-center text-[30px] md:text-[36px]">{title}</h2>
       <div className="no-scrollbar flex gap-3 overflow-x-auto">
         {shown.map((p) => (
           <Link key={p.slug} href={`/product/${p.slug}`} className="w-[140px] shrink-0">

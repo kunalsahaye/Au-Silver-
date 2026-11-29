@@ -89,8 +89,8 @@ export const sectionNames: Record<Section["key"], string> = {
   faq: "Questions and answers (from your FAQ page)", newsletter: "Email sign-up band", visit: "Visit us (address and map)",
 };
 export const defaultTheme: Theme = {
-  background: "#ffffff", text: "#24140b", soft: "#f4f2ee", soft2: "#eeeae5", dark: "#2a170d", accent: "#24140b", gold: "#b9894f", bar: "#24140b",
-  headingFont: "Inter", bodyFont: "Inter", headingWeight: "bold", corners: "square",
+  background: "#ffffff", text: "#141414", soft: "#f6f5f3", soft2: "#e8ecf0", dark: "#1c1c1e", accent: "#141414", gold: "#a08a62", bar: "#e8ecf0",
+  headingFont: "Cormorant Garamond", bodyFont: "Inter", headingWeight: "normal", corners: "square", v: 2,
 };
 const tile = (id: string, title: string, text: string, href: string) => ({ id, title, text, image: "", href });
 export const defaultHome: HomeBlocks = {

@@ -31,7 +31,7 @@ export default function Popup({ p, button, placeholder }: { p: Plugins["popup"];
         )}
         <div className={`p-8 ${p.image ? "" : "md:col-span-2 text-center"}`}>
           <button onClick={() => setOpen(false)} aria-label="Close" className="absolute top-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-black/5 text-lg">×</button>
-          <h2 className="text-3xl tracking-[-0.03em]">{p.title}</h2>
+          <h2 className="text-[34px]">{p.title}</h2>
           {p.text && <p className="mt-3 text-sm opacity-75">{p.text}</p>}
           <div className={`mt-6 ${p.image ? "" : "flex flex-col items-center"}`}>
             {!joined ? (

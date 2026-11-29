@@ -21,16 +21,16 @@ export default function Gallery({ photos, name }: { photos: string[]; name: stri
   const btn = "grid h-11 w-11 place-items-center rounded-full bg-white/90 text-ink shadow-sm hover:bg-white";
   return (
     <div>
-      <button type="button" onClick={() => setOpen(true)} aria-label={`Zoom in on ${name}`} className="group/g relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-[2rem] bg-gradient-to-b from-blush to-cream">
+      <button type="button" onClick={() => setOpen(true)} aria-label={`Zoom in on ${name}`} className="group/g relative block aspect-square w-full cursor-zoom-in overflow-hidden bg-cream">
         <Image key={photos[i]} src={photos[i]} alt={name} fill priority sizes="(min-width: 768px) 50vw, 100vw" unoptimized={!canResize(photos[i])} className="photo-in object-cover transition-transform duration-[1800ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover/g:scale-[1.04]" />
         <span aria-hidden className="absolute right-3 bottom-3 grid h-9 w-9 place-items-center rounded-full bg-white/85">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5" /></svg>
         </span>
       </button>
       {photos.length > 1 && (
-        <div className="mt-3 grid grid-cols-5 gap-2">
+        <div className="mt-3 grid grid-cols-5 gap-3">
           {photos.map((u, k) => (
-            <button key={u + k} type="button" onClick={() => setI(k)} aria-label={`Photo ${k + 1}`} aria-current={k === i} className={`aspect-square overflow-hidden rounded-xl border-2 transition duration-500 hover:opacity-100 ${k === i ? "border-ink" : "border-transparent opacity-70"}`}>
+            <button key={u + k} type="button" onClick={() => setI(k)} aria-label={`Photo ${k + 1}`} aria-current={k === i} className={`aspect-square overflow-hidden border-b transition duration-500 hover:opacity-100 ${k === i ? "border-ink" : "border-transparent opacity-60"}`}>
               <span className="relative block h-full w-full"><Image src={u} alt="" fill sizes="96px" unoptimized={!canResize(u)} className="object-cover" /></span>
             </button>
           ))}

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import type { Theme } from "@/lib/types";
 
+const pale = (v: string) => { const n = parseInt(v.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150; };
 const COLOURS: [keyof Theme, string, string][] = [
   ["background", "Page background", "Behind everything"],
   ["text", "Text and buttons", "Headings, text, dark buttons"],
@@ -56,7 +57,7 @@ export default function ThemeFields({ theme, palettes, fonts }: { theme: Theme; 
         </label>
       </section>
       <section className="overflow-hidden rounded-2xl shadow-sm" style={{ background: t.background, color: t.text, fontFamily: fonts[t.bodyFont]?.css }}>
-        <div className="px-4 py-2 text-center text-[10px] text-white/80" style={{ background: t.bar }}>Free shipping on orders above ₹1,999</div>
+        <div className="px-4 py-2 text-center text-[10px]" style={{ background: t.bar, color: pale(t.bar) ? t.text : "#fff" }}>Free shipping on orders above ₹1,999</div>
         <div className="grid gap-4 p-6 sm:grid-cols-2">
           <div>
             <p className="text-[10px] tracking-widest uppercase opacity-60">Preview</p>
@@ -67,7 +68,7 @@ export default function ThemeFields({ theme, palettes, fonts }: { theme: Theme; 
           </div>
           <div className="grid grid-cols-2 gap-2">
             <div className="aspect-square" style={{ background: t.soft, borderRadius: Math.min(r, 20) }} />
-            <div className="aspect-square p-3 text-xs text-white" style={{ background: t.dark, borderRadius: Math.min(r, 20) }}>Our story</div>
+            <div className="aspect-square p-3 text-xs" style={{ color: pale(t.dark) ? t.text : "#fff", background: t.dark, borderRadius: Math.min(r, 20) }}>Our story</div>
           </div>
         </div>
       </section>

@@ -22,9 +22,9 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
   const wa = s.whatsapp.replace(/\D/g, "");
   const place = [s.address, s.city, s.region, s.postalCode].filter(Boolean).join(", ");
   return (
-    <div className="mx-auto grid max-w-6xl gap-14 px-5 py-20 md:grid-cols-2">
+    <div className="mx-auto grid max-w-[1280px] gap-14 px-6 py-16 md:grid-cols-2 md:gap-24 md:px-10 md:py-24">
       <div>
-        <h1 className="serif text-6xl italic">{page?.title && page.title !== "Contact" ? page.title : w.contactTitle}</h1>
+        <h1 className="text-[44px] md:text-[60px]">{page?.title && page.title !== "Contact" ? page.title : w.contactTitle}</h1>
         <div className="mt-6 max-w-sm opacity-75"><RichText text={page?.body ?? ""} /></div>
         <address className="mt-10 space-y-2 text-sm not-italic opacity-80">
           {s.email && <p><a href={`mailto:${s.email}`}>{s.email}</a></p>}
@@ -36,11 +36,11 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
         </address>
       </div>
       {sent ? (
-        <div className="grid place-items-center rounded-[2rem] bg-cream p-12 text-center">
-          <div><p className="serif text-4xl italic">{w.contactThanksTitle}</p><p className="mt-3 opacity-70">{w.contactThanks}</p></div>
+        <div className="grid place-items-center rounded-box bg-cream p-12 text-center">
+          <div><p className="serif text-[36px]">{w.contactThanksTitle}</p><p className="mt-3 opacity-70">{w.contactThanks}</p></div>
         </div>
       ) : (
-        <form action={submitEnquiry} className="space-y-4 rounded-[2rem] bg-cream p-8">
+        <form action={submitEnquiry} className="space-y-4 rounded-box border border-[var(--line)] bg-cream p-6 md:p-10">
           {error && <p className="text-sm text-burgundy">Please fill in name, email and message.</p>}
           <input name="name" placeholder="Your name" aria-label="Your name" className="field" required />
           <input name="email" type="email" placeholder="Email" aria-label="Email" className="field" required />

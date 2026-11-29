@@ -6,7 +6,7 @@ import { createClient } from "@supabase/supabase-js";
 import { helpPages, defaultContent, defaultHome, defaultPlugins, defaultSections, defaultSettings, defaultTheme, seedProducts } from "./seed";
 import { ensureSchema } from "./migrate";
 import { defaultFaq, oldDefaultFaq } from "./faq";
-import type { CategoryItem, Content, AccountRow, Enquiry, PageItem, Order, PageView, Product, ProductReview, SiteSettings, Subscriber } from "./types";
+import type { CategoryItem, Content, Theme, AccountRow, Enquiry, PageItem, Order, PageView, Product, ProductReview, SiteSettings, Subscriber } from "./types";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -173,7 +173,11 @@ function normalize(c: Partial<Content> | null, site: SiteSettings): Content {
   out.categories = out.categories.map((x: Partial<CategoryItem>) => ({ ...blankCat, ...x }) as CategoryItem);
   out.pages = out.pages.map((x: Partial<PageItem>) => ({ ...blankPage, ...x }) as PageItem);
   out.words = out.words ?? {};
-  out.theme = { ...defaultTheme, ...(out.theme ?? {}) };
+  // Shops that never changed the first (Cocoa / Inter) look move to the Maison look; anything the owner chose is kept.
+  const t0 = (out.theme ?? {}) as Partial<Theme>;
+  const firstLook = { background: "#ffffff", text: "#24140b", soft: "#f4f2ee", dark: "#2a170d", accent: "#24140b", bar: "#24140b", headingFont: "Inter", bodyFont: "Inter", headingWeight: "bold" } as Partial<Theme>;
+  const untouched = !t0.v && (Object.keys(firstLook) as (keyof Theme)[]).every((k) => (t0[k] ?? firstLook[k]) === firstLook[k]);
+  out.theme = untouched ? { ...defaultTheme } : { ...defaultTheme, ...t0, v: 2 };
   out.reels = Array.isArray(out.reels) ? out.reels : [];
   out.home = { ...defaultHome, ...(out.home ?? {}), promo: { ...defaultHome.promo, ...(out.home?.promo ?? {}) }, collection: { ...defaultHome.collection, ...(out.home?.collection ?? {}) } };
   out.reviews = Array.isArray(out.reviews) ? out.reviews : [];
