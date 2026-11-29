@@ -6,6 +6,8 @@ import { changePassword, saveDetails, signIn, signUp, type FormState } from "@/a
 import { STATES } from "@/lib/states";
 import type { Account } from "@/lib/types";
 
+const PHONE = "^(\\+?91\\s?|0)?[6-9][0-9]{4}\\s?[0-9]{5}$";
+
 function Field({ label, hint, children }: { label: string; hint?: React.ReactNode; children: React.ReactNode }) {
   return (
     <label className="block text-xs">
@@ -56,6 +58,14 @@ export function AuthForm({ mode, next }: { mode: "signin" | "signup"; next: stri
         <Field label="Your name"><input name="name" autoComplete="name" required maxLength={100} defaultValue={state?.name} className="field" /></Field>
       )}
       <Field label="Email"><input name="email" type="email" autoComplete="email" required maxLength={150} defaultValue={state?.email} className="field" /></Field>
+      {mode === "signup" && (
+        <Field label="Mobile number" hint="10 digits, for delivery updates">
+          <span className="relative block">
+            <span aria-hidden className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-sm opacity-50">+91</span>
+            <input name="phone" type="tel" inputMode="tel" autoComplete="tel-national" required defaultValue={state?.phone} pattern={PHONE} title="A 10-digit Indian mobile number" className="field" style={{ paddingLeft: "3.25rem" }} />
+          </span>
+        </Field>
+      )}
       {mode === "signin"
         ? <Password name="password" auto="current-password" label="Password" />
         : <Password name="password" auto="new-password" label="Choose a password" hint="8 or more characters" />}
@@ -77,7 +87,7 @@ export function DetailsForm({ me }: { me: Account }) {
     <form action={action} className="space-y-4">
       <div className="grid gap-4 md:grid-cols-2">
         <Field label="Full name"><input name="name" autoComplete="name" required maxLength={100} defaultValue={me.name} className="field" /></Field>
-        <Field label="Mobile number" hint="10 digits"><input name="phone" type="tel" inputMode="tel" autoComplete="tel-national" defaultValue={me.phone.replace(/^\+91\s?/, "")} pattern="^(\+?91\s?|0)?[6-9][0-9]{4}\s?[0-9]{5}$" title="A 10-digit Indian mobile number" className="field" /></Field>
+        <Field label="Mobile number" hint="10 digits"><input name="phone" type="tel" inputMode="tel" autoComplete="tel-national" defaultValue={me.phone.replace(/^\+91\s?/, "")} required pattern={PHONE} title="A 10-digit Indian mobile number" className="field" /></Field>
       </div>
       <Field label="Email" hint="used to sign in"><input value={me.email} readOnly aria-readonly className="field opacity-60" /></Field>
       <Field label="House, street and area"><textarea name="address" rows={2} autoComplete="street-address" maxLength={300} defaultValue={a.line} className="field" /></Field>

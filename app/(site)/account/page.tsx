@@ -93,6 +93,7 @@ export default async function Account() {
           <section id="details" className="scroll-mt-28">
             <h2 className="text-3xl tracking-[-0.04em]">Your details</h2>
             <p className="mt-2 mb-6 text-sm opacity-60">Saved here, they fill in checkout for you.</p>
+            {!me.phone && <p role="status" className="mb-6 border-l-2 border-ink pl-4 text-sm">Please add your mobile number, so we can send you delivery updates.</p>}
             <DetailsForm me={me} />
           </section>
 
